@@ -1,0 +1,33 @@
+{{define "head"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.}} | Météo</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header><a href="/" class="logo">☀️ Météo</a></header>
+  <main>
+{{end}}
+
+{{define "foot"}}
+  </main>
+  <footer>
+    Données :
+    <a href="https://geo.api.gouv.fr/decoupage-administratif">API Découpage administratif</a> ·
+    <a href="https://open-meteo.com/">Open-Meteo.com</a> (licence CC BY 4.0) ·
+    © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
+  </footer>
+</body>
+</html>
+{{end}}
+
+{{define "form"}}
+<form action="/ville" method="get" class="search">
+  <input type="text" name="q" value="{{.Query}}" placeholder="Nom d'une ville" aria-label="Nom d'une ville">
+  <button type="submit">Rechercher</button>
+</form>
+{{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+{{end}}

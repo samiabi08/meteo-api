@@ -1,0 +1,30 @@
+body { font-family: sans-serif; max-width: 860px; margin: 0 auto; padding: 24px; color: #222; }
+a { color: #1565c0; }
+header .logo { font-weight: bold; font-size: 1.2rem; text-decoration: none; }
+footer { margin-top: 40px; font-size: .85rem; color: #666; border-top: 1px solid #ddd; padding-top: 12px; }
+
+.search { display: flex; gap: 8px; margin: 16px 0; }
+.search input { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+.search button { padding: 10px 16px; border: 0; border-radius: 6px; background: #1565c0; color: #fff; cursor: pointer; }
+.error { color: #c62828; font-weight: bold; }
+
+.communes { list-style: none; padding: 0; display: grid; gap: 8px; }
+.communes a { display: block; padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px; text-decoration: none; color: inherit; }
+.communes a:hover { border-color: #1565c0; }
+.communes span { display: block; color: #666; font-size: .9rem; }
+
+.days { list-style: none; padding: 0; }
+.day { display: grid; grid-template-columns: 110px 36px 1fr 70px 2fr 70px; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid #eee; }
+.icon { font-size: 1.6rem; }
+.label { color: #555; }
+.min { text-align: right; color: #1565c0; }
+.max { color: #c62828; }
+.track { position: relative; height: 8px; background: #eee; border-radius: 4px; }
+.bar { position: absolute; top: 0; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #42a5f5, #ffa726); }
+
+.map { width: 100%; height: 350px; border: 1px solid #ddd; border-radius: 8px; margin-top: 24px; }
+
+@media (max-width: 600px) {
+  .day { grid-template-columns: 90px 30px 60px 1fr 60px; }
+  .label { display: none; }
+}

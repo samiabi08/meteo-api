@@ -1,0 +1,16 @@
+{{define "ville"}}
+{{template "head" "Choix de la commune"}}
+  {{template "form" .}}
+  <h1>{{len .Communes}} communes pour « {{.Query}} »</h1>
+  <ul class="communes">
+    {{range .Communes}}
+      <li>
+        <a href="/meteo?code={{.Code}}">
+          <strong>{{.Nom}}</strong>
+          <span>{{range $i, $cp := .CodesPostaux}}{{if $i}}, {{end}}{{$cp}}{{end}} · Dép. {{.CodeDepartement}} · {{.Population}} hab.</span>
+        </a>
+      </li>
+    {{end}}
+  </ul>
+{{template "foot"}}
+{{end}}

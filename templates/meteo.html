@@ -1,0 +1,21 @@
+{{define "meteo"}}
+{{template "head" .Commune.Nom}}
+  <a href="/">← Nouvelle recherche</a>
+  <h1>{{.Commune.Nom}} <small>({{.Commune.CodeDepartement}})</small></h1>
+
+  <ul class="days">
+    {{range .Days}}
+      <li class="day">
+        <span class="date">{{frDate .Date}}</span>
+        <span class="icon" title="{{weatherLabel .Code}}">{{weatherIcon .Code}}</span>
+        <span class="label">{{weatherLabel .Code}}</span>
+        <span class="min">{{temp .Min}}</span>
+        <span class="track"><span class="bar" style="left: {{.BarLeft}}%; width: {{.BarWidth}}%"></span></span>
+        <span class="max">{{temp .Max}}</span>
+      </li>
+    {{end}}
+  </ul>
+
+  <iframe class="map" src="{{.MapURL}}" title="Carte de {{.Commune.Nom}}"></iframe>
+{{template "foot"}}
+{{end}}
